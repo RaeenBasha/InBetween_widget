@@ -4,13 +4,13 @@ An Android home-screen widget for couples. It shows her name on one side, his na
 other, and **in between** how long you've been together, in years, months and days.
 
 ```
- ┌──────────────────────────────────────────┐
- │               ♥                          │
- │   Ayesha    3 Years     Omar             │
- │             4 Months                     │
- │             12 Days                      │
- │             MARRIED                      │
- └──────────────────────────────────────────┘
+ ┌────────────────────────────────┐
+ │                ♥               │
+ │             3 Years            │
+ │  Ayesha     4 Months     Omar  │
+ │             12 Days            │
+ │             MARRIED            │
+ └────────────────────────────────┘
 ```
 
 ## Using it
