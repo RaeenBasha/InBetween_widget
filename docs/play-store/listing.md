@@ -19,7 +19,7 @@ Everything below is for the Play Console. Change any wording you like.
 ### Short description (max 80)
 
 ```
-Your names, and the years, months & days you've been together, on your home screen.
+Your love story on your home screen: years, months & days together.
 ```
 
 ### Full description (max 4000)
