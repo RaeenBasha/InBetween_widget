@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Romantic one-liners for the 4x2 widget. One is picked at random every 12 hours.
+     Add your own: one <item> per line, keep them short so they fit on two lines. -->
+<resources>
+    <string-array name="romantic_quotes">
+        <item>“Whatever our souls are made of, his and mine are the same.” — Emily Brontë</item>
+        <item>“How do I love thee? Let me count the ways.” — Elizabeth Barrett Browning</item>
+        <item>“Grow old along with me! The best is yet to be.” — Robert Browning</item>
+        <item>“We loved with a love that was more than love.” — Edgar Allan Poe</item>
+        <item>“Shall I compare thee to a summer’s day?” — William Shakespeare</item>
+        <item>“Love looks not with the eyes, but with the mind.” — William Shakespeare</item>
+        <item>“The heart has its reasons which reason knows nothing of.” — Blaise Pascal</item>
+        <item>“If I know what love is, it is because of you.” — Hermann Hesse</item>
+        <item>“To love and be loved is to feel the sun from both sides.” — David Viscott</item>
+        <item>“Love does not consist in gazing at each other, but in looking outward together in the same direction.” — Antoine de Saint-Exupéry</item>
+        <item>“I love you more than yesterday, less than tomorrow.” — Rosemonde Gérard</item>
+        <item>“You have bewitched me, body and soul.”</item>
+        <item>“In you, I’ve found the love of my life and my closest, truest friend.”</item>
+        <item>“Every love story is beautiful, but ours is my favourite.”</item>
+        <item>“You are my today and all of my tomorrows.”</item>
+        <item>“Home is wherever I’m with you.”</item>
+        <item>“I choose you, and I’ll choose you over and over again.”</item>
+        <item>“With you, every ordinary day feels like a love letter.”</item>
+        <item>“Of all the places I’ve been, my favourite is beside you.”</item>
+        <item>“You are the sunrise to every one of my mornings.”</item>
+        <item>“My heart is, and always will be, yours.”</item>
+        <item>“Together is a wonderful place to be.”</item>
+        <item>“I fell in love the way you fall asleep: slowly, and then all at once.” — John Green</item>
+        <item>“You are my favourite hello and my hardest goodbye.”</item>
+        <item>“Our love is my favourite place in the whole world.”</item>
+        <item>“Two hearts, one story, and the best chapters are still to come.”</item>
+        <item>“Every day with you is the best day of my life.”</item>
+        <item>“I would find you in any lifetime.”</item>
+        <item>“You are the poem I never knew how to write.”</item>
+        <item>“Where you are is where I want to be.”</item>
+        <item>“In a sea of people, my eyes will always search for you.”</item>
+        <item>“You make my heart smile.”</item>
+        <item>“Love grows more tremendously full, swift, poignant, as the years multiply.” — Zane Grey</item>
+        <item>“You and me, it’s my favourite kind of us.”</item>
+        <item>“All that you are is all that I’ll ever need.”</item>
+        <item>“Loving you is the easiest thing I’ve ever done.”</item>
+        <item>“My favourite fairy tale is our love story.”</item>
+        <item>“I love you to the moon and back, and then some.”</item>
+        <item>“Under every sky, my heart still finds its way to you.”</item>
+        <item>“Your hand in mine is my favourite place to be.”</item>
+        <item>“I have found the one whom my soul loves.” — Song of Songs 3:4</item>
+        <item>“Love is patient, love is kind.” — 1 Corinthians 13:4</item>
+        <item>“Every sunset is more beautiful when I watch it with you.”</item>
+        <item>“However long the road, I’m glad I walk it with you.”</item>
+        <item>“You are my sun, my moon and all my stars.”</item>
+        <item>“The best thing to hold onto in life is each other.”</item>
+        <item>“Days with you are the days I count.”</item>
+        <item>“Love is not about how many days, but how much love in every day.”</item>
+        <item>“You are my greatest adventure.”</item>
+        <item>“Whatever the weather, you are my sunshine.”</item>
+        <item>“I love you, not only for what you are, but for what I am when I am with you.” — Roy Croft</item>
+        <item>“Each day I love you more than the day before.”</item>
+        <item>“You had me at hello.”</item>
+        <item>“Forever is a long time, but I wouldn’t mind spending it by your side.”</item>
+        <item>“In all the world, there is no heart for me like yours.”</item>
+        <item>“With you, I am home.”</item>
+        <item>“Here’s to the moments that took our breath away, and to all the ones still ahead.”</item>
+    </string-array>
+</resources>

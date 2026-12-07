@@ -2,9 +2,10 @@
 <resources>
     <string name="app_name">InBetween</string>
     <string name="widget_label">InBetween</string>
-    <string name="widget_description">Your names with the time you\'ve been together in between.</string>
+    <string name="widget_description">Your names with the time you\'ve been together in between, over a sky that follows the day.</string>
     <string name="widget_empty">Tap to add your names ♥</string>
     <string name="heart">♥</string>
+    <string name="refresh_scenery">Refresh scenery</string>
 
     <string name="title">Your story</string>
     <string name="subtitle">These details appear on your home-screen widget.</string>
@@ -20,11 +21,59 @@
     <string name="saved">Saved. Your widget is updated.</string>
     <string name="error_names">Please enter both names.</string>
     <string name="error_date">Please pick the date it started.</string>
-    <string name="hint_widget">To add the widget: long-press your home screen → Widgets → InBetween.</string>
+    <string name="hint_widget">To add the widget: long-press your home screen → Widgets → InBetween. It fits in 4×1; stretch it to 4×2 for a romantic quote that changes every 12 hours.</string>
+
+    <string name="preview_title">Preview</string>
+    <string name="scenery_title">Scenery</string>
+    <string name="scenery_summary">The background follows the day: sunrise over the hills, the midday sun, sunset, and the moon in tonight\'s phase. It redraws by itself at least every 3 hours.</string>
+    <string name="weather_toggle">Show live weather and local sunrise and sunset</string>
+    <string name="weather_summary">Uses your approximate location, saved only when you open this app. Weather comes from Open-Meteo at most every 3 hours, and only when you\'re online.</string>
+    <string name="refresh_scenery_now">Refresh scenery now</string>
+    <string name="scenery_refreshing">Refreshing the scenery…</string>
+    <string name="scenery_now">Now: %1$s</string>
+    <string name="moon_lit">moon %1$d%% lit</string>
+    <string name="weather_updated">Weather updated at %1$s</string>
+    <string name="location_denied">Without location, the widget uses a clear sky and sunrise at 6:30.</string>
+    <string name="location_unavailable">Couldn\'t find your location. Turn on location and open the app again.</string>
+
+    <string-array name="phase_names">
+        <item>Morning</item>
+        <item>Daytime</item>
+        <item>Evening</item>
+        <item>Night</item>
+    </string-array>
+    <string-array name="weather_names">
+        <item>Clear</item>
+        <item>Partly cloudy</item>
+        <item>Cloudy</item>
+        <item>Fog</item>
+        <item>Drizzle</item>
+        <item>Rain</item>
+        <item>Snow</item>
+        <item>Thunderstorm</item>
+    </string-array>
 
     <string name="caption_dating">together</string>
     <string name="caption_engaged">engaged</string>
     <string name="caption_married">married</string>
+
+    <string name="unit_years_sample">Years</string>
+    <string name="unit_months_sample">Months</string>
+    <string name="unit_days_sample">Days</string>
+    <string name="quote_sample">“Grow old along with me! The best is yet to be.” — Robert Browning</string>
+
+    <plurals name="unit_years">
+        <item quantity="one">Year</item>
+        <item quantity="other">Years</item>
+    </plurals>
+    <plurals name="unit_months">
+        <item quantity="one">Month</item>
+        <item quantity="other">Months</item>
+    </plurals>
+    <plurals name="unit_days">
+        <item quantity="one">Day</item>
+        <item quantity="other">Days</item>
+    </plurals>
 
     <plurals name="years">
         <item quantity="one">%d Year</item>

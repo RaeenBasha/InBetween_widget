@@ -21,8 +21,21 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="16dp"
             android:text="@string/subtitle" />
+
+        <!-- Both widget sizes, drawn exactly as on the home screen -->
+        <FrameLayout
+            android:id="@+id/preview_compact"
+            android:layout_width="match_parent"
+            android:layout_height="84dp" />
+
+        <FrameLayout
+            android:id="@+id/preview_large"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp" />
 
         <EditText
             android:id="@+id/her_name_input"
@@ -106,9 +119,52 @@
             android:text="@string/save" />
 
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:fontFamily="serif"
+            android:text="@string/scenery_title"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="4dp"
+            android:text="@string/scenery_summary" />
+
+        <TextView
+            android:id="@+id/scenery_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/widget_accent" />
+
+        <CheckBox
+            android:id="@+id/weather_toggle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/weather_toggle" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:text="@string/weather_summary"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/refresh_scenery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/refresh_scenery_now" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
             android:gravity="center"
             android:text="@string/hint_widget"
             android:textSize="13sp" />
