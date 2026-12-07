@@ -140,6 +140,27 @@
             android:layout_marginTop="8dp"
             android:textColor="@color/widget_accent" />
 
+        <TextView
+            android:id="@+id/transparency_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:textStyle="bold" />
+
+        <SeekBar
+            android:id="@+id/transparency_slider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:contentDescription="@string/transparency_title"
+            android:max="100" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/transparency_summary"
+            android:textSize="12sp" />
+
         <CheckBox
             android:id="@+id/weather_toggle"
             android:layout_width="match_parent"

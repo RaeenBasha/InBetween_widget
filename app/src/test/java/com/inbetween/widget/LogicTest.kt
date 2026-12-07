@@ -34,6 +34,14 @@ class LogicTest {
     }
 
     @Test
+    fun transparencyMapsToAlpha() {
+        assertEquals(255, AppearanceStore.imageAlpha(0))
+        assertEquals(128, AppearanceStore.imageAlpha(50))
+        assertEquals(0, AppearanceStore.imageAlpha(100))
+        assertEquals(0, AppearanceStore.imageAlpha(150))
+    }
+
+    @Test
     fun weatherCodes() {
         assertEquals(Weather.CLEAR, Weather.fromWmo(0))
         assertEquals(Weather.RAIN, Weather.fromWmo(63))

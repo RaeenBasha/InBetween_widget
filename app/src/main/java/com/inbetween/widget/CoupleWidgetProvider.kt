@@ -90,6 +90,7 @@ class CoupleWidgetProvider : AppWidgetProvider() {
                 R.id.scene,
                 SceneRenderer.render(size.width, size.height, pxPerDp, scene),
             )
+            views.setInt(R.id.scene, "setImageAlpha", AppearanceStore.imageAlpha(AppearanceStore.transparency(context)))
 
             val couple = CoupleStore.load(context)
             if (couple == null) {

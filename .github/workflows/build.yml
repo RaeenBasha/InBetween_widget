@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_UPLOAD_KEY: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -29,11 +31,34 @@ jobs:
           path: app/build/scene-previews/*.png
           if-no-files-found: ignore
 
-      - name: Build APK
-        run: ./gradlew --no-daemon assembleRelease
+      # Restores the Play Store upload key from the repository's secrets, when they are set.
+      - name: Restore upload key
+        if: env.HAS_UPLOAD_KEY == 'true'
+        run: |
+          echo "${{ secrets.RELEASE_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/upload-key.jks"
+          echo "RELEASE_KEYSTORE_PATH=$RUNNER_TEMP/upload-key.jks" >> "$GITHUB_ENV"
+
+      - name: Build APK and Play Store bundle
+        env:
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease bundleRelease
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: InBetween-apk
           path: app/build/outputs/apk/release/*.apk
+
+      # Only a bundle signed with the upload key is accepted by Google Play.
+      - name: Upload Play Store bundle
+        if: env.HAS_UPLOAD_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: InBetween-play-store-aab
+          path: app/build/outputs/bundle/release/*.aab
+
+      - name: Remove upload key
+        if: always() && env.HAS_UPLOAD_KEY == 'true'
+        run: rm -f "$RUNNER_TEMP/upload-key.jks"

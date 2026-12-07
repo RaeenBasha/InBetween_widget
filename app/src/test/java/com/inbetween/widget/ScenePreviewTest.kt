@@ -86,6 +86,16 @@ class ScenePreviewTest {
     }
 
     @Test
+    fun transparencyLevels() {
+        saveCouple()
+        sheet("transparency", listOf(listOf(0, 50, 100).map { percent ->
+            AppearanceStore.setTransparency(context, percent)
+            drawWidget(SizeF(340f, 170f), Scene(DayPhase.EVENING, 0f, 0.0, false, Weather.CLEAR, 1))
+        }))
+        AppearanceStore.setTransparency(context, 0)
+    }
+
+    @Test
     fun emptyWidgetInvitesSetup() {
         context.getSharedPreferences("couple", 0).edit().clear().commit()
         sheet("empty", listOf(listOf(drawWidget(SizeF(340f, 84f), Scene(DayPhase.EVENING, 0f, 0.0, false, Weather.CLEAR, 1)))))

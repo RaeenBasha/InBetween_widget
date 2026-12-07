@@ -26,6 +26,9 @@
     <string name="preview_title">Preview</string>
     <string name="scenery_title">Scenery</string>
     <string name="scenery_summary">The background follows the day: sunrise over the hills, the midday sun, sunset, and the moon in tonight\'s phase. It redraws by itself at least every 3 hours.</string>
+    <string name="transparency_title">Background transparency</string>
+    <string name="transparency_label">Background transparency: %1$d%%</string>
+    <string name="transparency_summary">0% shows the full scenery. 100% hides it, leaving just your names and the count over your wallpaper.</string>
     <string name="weather_toggle">Show live weather and local sunrise and sunset</string>
     <string name="weather_summary">Uses your approximate location, saved only when you open this app. Weather comes from Open-Meteo at most every 3 hours, and only when you\'re online.</string>
     <string name="refresh_scenery_now">Refresh scenery now</string>
