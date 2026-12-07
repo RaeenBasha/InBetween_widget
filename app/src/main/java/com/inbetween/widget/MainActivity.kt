@@ -18,7 +18,9 @@ import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.RadioGroup
+import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import java.time.Instant
@@ -38,6 +40,7 @@ class MainActivity : Activity() {
     private lateinit var preview: TextView
     private lateinit var weatherToggle: CheckBox
     private lateinit var sceneryStatus: TextView
+    private lateinit var transparencyLabel: TextView
 
     private var startDate: LocalDate? = null
     private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
@@ -54,6 +57,7 @@ class MainActivity : Activity() {
         preview = findViewById(R.id.preview)
         weatherToggle = findViewById(R.id.weather_toggle)
         sceneryStatus = findViewById(R.id.scenery_status)
+        transparencyLabel = findViewById(R.id.transparency_label)
 
         // Opened by the launcher while placing a widget: cancel unless the user saves.
         widgetId = intent?.getIntExtra(
@@ -80,6 +84,7 @@ class MainActivity : Activity() {
         dateButton.setOnClickListener { pickDate() }
         findViewById<Button>(R.id.save_button).setOnClickListener { save() }
 
+        setUpTransparency()
         weatherToggle.isChecked = WeatherStore.load(this).enabled && hasLocationPermission()
         weatherToggle.setOnCheckedChangeListener { _, checked -> onWeatherToggled(checked) }
         findViewById<Button>(R.id.refresh_scenery).setOnClickListener {
@@ -176,6 +181,30 @@ class MainActivity : Activity() {
             container.addView(view)
         }
         sceneryStatus.text = describeScenery()
+    }
+
+    private fun setUpTransparency() {
+        val slider = findViewById<SeekBar>(R.id.transparency_slider)
+        val current = AppearanceStore.transparency(this)
+        slider.progress = current
+        transparencyLabel.text = getString(R.string.transparency_label, current)
+        slider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(bar: SeekBar, value: Int, fromUser: Boolean) {
+                transparencyLabel.text = getString(R.string.transparency_label, value)
+                // Live preview without redrawing the scenery on every step
+                val alpha = AppearanceStore.imageAlpha(value)
+                listOf(R.id.preview_compact, R.id.preview_large).forEach { id ->
+                    findViewById<FrameLayout>(id).findViewById<ImageView>(R.id.scene)?.imageAlpha = alpha
+                }
+            }
+
+            override fun onStartTrackingTouch(bar: SeekBar) = Unit
+
+            override fun onStopTrackingTouch(bar: SeekBar) {
+                AppearanceStore.setTransparency(this@MainActivity, bar.progress)
+                CoupleWidgetProvider.updateAll(this@MainActivity)
+            }
+        })
     }
 
     private fun describeScenery(): String {

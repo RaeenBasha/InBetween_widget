@@ -11,8 +11,8 @@ android {
         applicationId = "com.inbetween.widget"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.1.2"
     }
 
     // The Play Store upload key is read from environment variables, which GitHub Actions

@@ -44,6 +44,9 @@ InBetween is a simple, beautiful widget for couples. Her name sits on one side, 
 💌 ROMANTIC QUOTES
 Stretch the widget to 4×2 and a new romantic quote appears every 12 hours.
 
+🎨 MAKE IT YOURS
+Set the background transparency anywhere from 0% to 100%, from the full scenery to just your names floating over your wallpaper.
+
 🔋 LIGHT ON YOUR BATTERY
 Nothing animates in the background. The scenery redraws a few times a day, and the weather is fetched at most every 3 hours, only when you're online.
 

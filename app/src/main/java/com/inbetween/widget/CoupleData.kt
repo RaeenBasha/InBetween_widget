@@ -21,6 +21,25 @@ data class Couple(
         if (startDate.isAfter(today)) Period.ZERO else Period.between(startDate, today)
 }
 
+/** How the widget looks, separate from the couple's details. */
+object AppearanceStore {
+    private const val PREFS = "appearance"
+    private const val KEY_TRANSPARENCY = "background_transparency"
+
+    /** 0 = solid scenery, 100 = no background at all (names and count only). */
+    fun transparency(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getInt(KEY_TRANSPARENCY, 0)
+
+    fun setTransparency(context: Context, percent: Int) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putInt(KEY_TRANSPARENCY, percent.coerceIn(0, 100))
+            .apply()
+    }
+
+    /** Converts a transparency percentage into the image alpha Android expects (0–255). */
+    fun imageAlpha(percent: Int): Int = ((100 - percent.coerceIn(0, 100)) * 255 + 50) / 100
+}
+
 object CoupleStore {
     private const val PREFS = "couple"
     private const val KEY_HER = "her_name"
