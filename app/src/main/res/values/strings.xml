@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InBetween</string>
+    <string name="widget_label">InBetween</string>
+    <string name="widget_description">Your names with the time you\'ve been together in between.</string>
+    <string name="widget_empty">Tap to add your names ♥</string>
+    <string name="heart">♥</string>
+
+    <string name="title">Your story</string>
+    <string name="subtitle">These details appear on your home-screen widget.</string>
+    <string name="her_name">Her name</string>
+    <string name="his_name">His name</string>
+    <string name="start_date">When did it start?</string>
+    <string name="pick_date">Pick a date</string>
+    <string name="relationship">You are…</string>
+    <string name="type_dating">Together</string>
+    <string name="type_engaged">Engaged</string>
+    <string name="type_married">Married</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved. Your widget is updated.</string>
+    <string name="error_names">Please enter both names.</string>
+    <string name="error_date">Please pick the date it started.</string>
+    <string name="hint_widget">To add the widget: long-press your home screen → Widgets → InBetween.</string>
+
+    <string name="caption_dating">together</string>
+    <string name="caption_engaged">engaged</string>
+    <string name="caption_married">married</string>
+
+    <plurals name="years">
+        <item quantity="one">%d Year</item>
+        <item quantity="other">%d Years</item>
+    </plurals>
+    <plurals name="months">
+        <item quantity="one">%d Month</item>
+        <item quantity="other">%d Months</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%d Day</item>
+        <item quantity="other">%d Days</item>
+    </plurals>
+</resources>
