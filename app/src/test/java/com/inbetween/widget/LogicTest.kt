@@ -30,7 +30,7 @@ class LogicTest {
         assertEquals(morning, Quotes.current(context, LocalDateTime.of(2026, 12, 7, 11, 55)))
         val all = context.resources.getStringArray(R.array.romantic_quotes)
         assertTrue(all.size >= 50)
-        all.forEach { assertTrue("too long for the widget: $it", it.length <= 115) }
+        all.forEach { assertTrue("too long for the widget: $it", it.length <= 95) }
     }
 
     @Test
