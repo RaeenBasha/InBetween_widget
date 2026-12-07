@@ -74,6 +74,50 @@ every time of day, weather and moon phase.
 The APK is signed with a debug key, which is fine for installing on your own phone. Set up
 your own signing key before publishing to the Play Store.
 
+## Publishing to Google Play
+
+Google Play needs an **app bundle** (`.aab`) signed with your own upload key. The key is
+created once, on your own computer, and stored as GitHub secrets so every build can sign.
+
+1. Create the key, once. Use [Android Studio](https://developer.android.com/studio)
+   (**Build → Generate Signed App Bundle → Create new**), or run `keytool`, which comes
+   with Java:
+
+   ```bash
+   keytool -genkeypair -v -keystore upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+
+   Back up `upload-key.jks` and its passwords somewhere safe. **Never commit them to git.**
+
+2. Turn the key into text for GitHub:
+
+   ```bash
+   base64 -w0 upload-key.jks > upload-key.txt
+   ```
+
+   On macOS, use `base64 -i upload-key.jks -o upload-key.txt`.
+
+3. On GitHub, go to **Settings → Secrets and variables → Actions → New repository secret**
+   and add four secrets:
+
+   | Name | Value |
+   | --- | --- |
+   | `RELEASE_KEYSTORE_BASE64` | the contents of `upload-key.txt` |
+   | `RELEASE_KEYSTORE_PASSWORD` | the keystore password |
+   | `RELEASE_KEY_ALIAS` | `upload` |
+   | `RELEASE_KEY_PASSWORD` | the key password (often the same) |
+
+4. Re-run the latest build (**Actions → Build APK → Re-run all jobs**), or push any change.
+   The run now has an **InBetween-play-store-aab** download: upload that `.aab` to the Play
+   Console.
+
+Store listing text, the Data safety answers and the release steps are in
+[`docs/play-store/listing.md`](docs/play-store/listing.md). The privacy policy is
+[`PRIVACY.md`](PRIVACY.md).
+
+Once the key is set, APKs from GitHub are signed with it too. Uninstall any earlier test
+version first, because Android won't update an app signed with a different key.
+
 ## Building locally
 
 Open the project in Android Studio, or with the Android SDK installed run:
