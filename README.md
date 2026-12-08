@@ -22,9 +22,11 @@ little landscape that follows the day.
 
 ## Features
 
-- **4×1 by default.** Stretch it to **4×2** to add a romantic one-line quote. A new quote is
-  picked at random every 12 hours, at midnight and noon. The quotes are in
-  `app/src/main/res/values/quotes.xml`; add your own there.
+- **4×1 by default.** Stretch it to **4×2** to add a romantic quote, on up to two lines with
+  the author underneath. There are 65 quotes about love, romance and marriage from famous
+  poets, philosophers and writers: Shakespeare, Rumi, Neruda, Gibran, Austen, the Brontës,
+  Plato and more. A new one is picked at random every 12 hours, at midnight and noon. The
+  quotes are in `app/src/main/res/values/quotes.xml`; add your own there as `quote|author`.
 - **Scenery that follows the day:**
   - **Morning:** the sun rising over the hills
   - **Daytime:** blue sky with the sun crossing it, highest at midday
@@ -32,6 +34,8 @@ little landscape that follows the day.
   - **Night:** stars and the moon in tonight's real phase, mirrored in the southern hemisphere
 - **Live weather (optional):** turn it on in the app to see rain, drizzle, thunderstorms,
   snow, fog or clouds as they are outside, with your local sunrise and sunset times.
+- **Lock screen:** on phones and tablets whose lock screen accepts widgets (for example
+  recent Pixel and Samsung models), InBetween appears in the lock-screen widget list.
 - **Background transparency:** a slider in the app, from 0% (full scenery) to 100% (just
   the names and count over your wallpaper).
 - **Refresh:** tap the ↻ button in the corner of the widget, or **Refresh scenery now** in

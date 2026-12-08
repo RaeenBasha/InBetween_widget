@@ -1,64 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Romantic one-liners for the 4x2 widget. One is picked at random every 12 hours.
-     Add your own: one <item> per line, keep them short so they fit on two lines. -->
+<!-- Romantic quotes about love, romance and marriage from famous poets, philosophers and
+     writers, for the 4x2 widget. One is picked at random every 12 hours.
+     Format: quote|author. The quote shows on up to two lines, the author underneath.
+     LogicTest and ScenePreviewTest check that every quote fits without being cut off. -->
 <resources>
     <string-array name="romantic_quotes">
-        <item>“Whatever our souls are made of, his and mine are the same.” — Emily Brontë</item>
-        <item>“How do I love thee? Let me count the ways.” — Elizabeth Barrett Browning</item>
-        <item>“Grow old along with me! The best is yet to be.” — Robert Browning</item>
-        <item>“We loved with a love that was more than love.” — Edgar Allan Poe</item>
-        <item>“Shall I compare thee to a summer’s day?” — William Shakespeare</item>
-        <item>“Love looks not with the eyes, but with the mind.” — William Shakespeare</item>
-        <item>“The heart has its reasons which reason knows nothing of.” — Blaise Pascal</item>
-        <item>“If I know what love is, it is because of you.” — Hermann Hesse</item>
-        <item>“To love and be loved is to feel the sun from both sides.” — David Viscott</item>
-        <item>“Love is looking outward together in the same direction.” — after Antoine de Saint-Exupéry</item>
-        <item>“I love you more than yesterday, less than tomorrow.” — Rosemonde Gérard</item>
-        <item>“You have bewitched me, body and soul.”</item>
-        <item>“In you, I’ve found the love of my life and my closest, truest friend.”</item>
-        <item>“Every love story is beautiful, but ours is my favourite.”</item>
-        <item>“You are my today and all of my tomorrows.”</item>
-        <item>“Home is wherever I’m with you.”</item>
-        <item>“I choose you, and I’ll choose you over and over again.”</item>
-        <item>“With you, every ordinary day feels like a love letter.”</item>
-        <item>“Of all the places I’ve been, my favourite is beside you.”</item>
-        <item>“You are the sunrise to every one of my mornings.”</item>
-        <item>“My heart is, and always will be, yours.”</item>
-        <item>“Together is a wonderful place to be.”</item>
-        <item>“I fell in love the way you fall asleep: slowly, and then all at once.” — John Green</item>
-        <item>“You are my favourite hello and my hardest goodbye.”</item>
-        <item>“Our love is my favourite place in the whole world.”</item>
-        <item>“Two hearts, one story, and the best chapters are still to come.”</item>
-        <item>“Every day with you is the best day of my life.”</item>
-        <item>“I would find you in any lifetime.”</item>
-        <item>“You are the poem I never knew how to write.”</item>
-        <item>“Where you are is where I want to be.”</item>
-        <item>“In a sea of people, my eyes will always search for you.”</item>
-        <item>“You make my heart smile.”</item>
-        <item>“Love grows more tremendously full, swift, poignant, as the years multiply.” — Zane Grey</item>
-        <item>“You and me, it’s my favourite kind of us.”</item>
-        <item>“All that you are is all that I’ll ever need.”</item>
-        <item>“Loving you is the easiest thing I’ve ever done.”</item>
-        <item>“My favourite fairy tale is our love story.”</item>
-        <item>“I love you to the moon and back, and then some.”</item>
-        <item>“Under every sky, my heart still finds its way to you.”</item>
-        <item>“Your hand in mine is my favourite place to be.”</item>
-        <item>“I have found the one whom my soul loves.” — Song of Songs 3:4</item>
-        <item>“Love is patient, love is kind.” — 1 Corinthians 13:4</item>
-        <item>“Every sunset is more beautiful when I watch it with you.”</item>
-        <item>“However long the road, I’m glad I walk it with you.”</item>
-        <item>“You are my sun, my moon and all my stars.”</item>
-        <item>“The best thing to hold onto in life is each other.”</item>
-        <item>“Days with you are the days I count.”</item>
-        <item>“Love is not about how many days, but how much love in every day.”</item>
-        <item>“You are my greatest adventure.”</item>
-        <item>“Whatever the weather, you are my sunshine.”</item>
-        <item>“I love you, not only for what you are, but for what I am when I am with you.” — Roy Croft</item>
-        <item>“Each day I love you more than the day before.”</item>
-        <item>“You had me at hello.”</item>
-        <item>“Forever is a long time, but I wouldn’t mind spending it by your side.”</item>
-        <item>“In all the world, there is no heart for me like yours.”</item>
-        <item>“With you, I am home.”</item>
-        <item>“Here’s to the moments that took our breath away, and to all the ones still ahead.”</item>
+        <item>If ever two were one, then surely we.|Anne Bradstreet</item>
+        <item>Let me not to the marriage of true minds admit impediments.|William Shakespeare</item>
+        <item>A happy marriage is a long conversation which always seems too short.|André Maurois</item>
+        <item>You were born together, and together you shall be forevermore.|Kahlil Gibran</item>
+        <item>Grow old along with me! The best is yet to be.|Robert Browning</item>
+        <item>Reader, I married him.|Charlotte Brontë</item>
+        <item>I am my beloved’s, and my beloved is mine.|Song of Songs</item>
+        <item>Set me as a seal upon thine heart.|Song of Songs</item>
+        <item>Many waters cannot quench love, neither can the floods drown it.|Song of Songs</item>
+        <item>I have found the one whom my soul loves.|Song of Songs</item>
+        <item>Love is patient, love is kind.|St Paul, 1 Corinthians</item>
+        <item>How do I love thee? Let me count the ways.|Elizabeth Barrett Browning</item>
+        <item>I carry your heart with me (I carry it in my heart).|E. E. Cummings</item>
+        <item>I love you without knowing how, or when, or from where.|Pablo Neruda</item>
+        <item>I wonder, by my troth, what thou and I did, till we loved?|John Donne</item>
+        <item>For God’s sake hold your tongue, and let me love.|John Donne</item>
+        <item>O my Luve is like a red, red rose, that’s newly sprung in June.|Robert Burns</item>
+        <item>And I will luve thee still, my dear, till a’ the seas gang dry.|Robert Burns</item>
+        <item>Shall I compare thee to a summer’s day? Thou art more lovely and more temperate.|William Shakespeare</item>
+        <item>Love is not love which alters when it alteration finds.|William Shakespeare</item>
+        <item>My bounty is as boundless as the sea, my love as deep.|William Shakespeare</item>
+        <item>Hear my soul speak: the very instant that I saw you, did my heart fly to your service.|William Shakespeare</item>
+        <item>I would not wish any companion in the world but you.|William Shakespeare</item>
+        <item>Love looks not with the eyes, but with the mind.|William Shakespeare</item>
+        <item>We loved with a love that was more than love.|Edgar Allan Poe</item>
+        <item>She walks in beauty, like the night of cloudless climes and starry skies.|Lord Byron</item>
+        <item>Come live with me and be my love.|Christopher Marlowe</item>
+        <item>Drink to me only with thine eyes, and I will pledge with mine.|Ben Jonson</item>
+        <item>Ah, love, let us be true to one another!|Matthew Arnold</item>
+        <item>Two souls with but a single thought, two hearts that beat as one.|Friedrich Halm</item>
+        <item>Lovers don’t finally meet somewhere. They’re in each other all along.|Rumi</item>
+        <item>In your light I learn how to love. In your beauty, how to make poems.|Rumi</item>
+        <item>The love that moves the sun and the other stars.|Dante Alighieri</item>
+        <item>Love conquers all; let us too yield to love.|Virgil</item>
+        <item>Love is composed of a single soul inhabiting two bodies.|Aristotle</item>
+        <item>At the touch of love everyone becomes a poet.|Plato</item>
+        <item>The heart has its reasons which reason knows nothing of.|Blaise Pascal</item>
+        <item>There is no remedy for love but to love more.|Henry David Thoreau</item>
+        <item>All mankind love a lover.|Ralph Waldo Emerson</item>
+        <item>Love is the difficult realization that something other than oneself is real.|Iris Murdoch</item>
+        <item>One word frees us of all the weight and pain of life: that word is love.|Sophocles</item>
+        <item>Whatever our souls are made of, his and mine are the same.|Emily Brontë</item>
+        <item>I have for the first time found what I can truly love — I have found you.|Charlotte Brontë</item>
+        <item>You pierce my soul. I am half agony, half hope.|Jane Austen</item>
+        <item>If I loved you less, I might be able to talk about it more.|Jane Austen</item>
+        <item>I was in the middle before I knew that I had begun.|Jane Austen</item>
+        <item>Each time you happen to me all over again.|Edith Wharton</item>
+        <item>The greatest happiness of life is the conviction that we are loved.|Victor Hugo</item>
+        <item>Life is the flower for which love is the honey.|Victor Hugo</item>
+        <item>There is only one happiness in this life, to love and be loved.|George Sand</item>
+        <item>Love is the poetry of the senses.|Honoré de Balzac</item>
+        <item>Who, being loved, is poor?|Oscar Wilde</item>
+        <item>I wish you to know that you have been the last dream of my soul.|Charles Dickens</item>
+        <item>Love recognizes no barriers.|Maya Angelou</item>
+        <item>I fell in love the way you fall asleep: slowly, and then all at once.|John Green</item>
+        <item>Let there be spaces in your togetherness.|Kahlil Gibran</item>
+        <item>I want to do with you what spring does with the cherry trees.|Pablo Neruda</item>
+        <item>Two such as you with such a master speed cannot be parted nor be swept away.|Robert Frost</item>
+        <item>Thou art my life, my love, my heart, the very eyes of me.|Robert Herrick</item>
+        <item>You must allow me to tell you how ardently I admire and love you.|Jane Austen</item>
+        <item>Love is a canvas furnished by nature and embroidered by imagination.|Voltaire</item>
+        <item>Thou art to me a delicious torment.|Ralph Waldo Emerson</item>
+        <item>All, everything that I understand, I understand only because I love.|Leo Tolstoy</item>
+        <item>When love is not madness, it is not love.|Pedro Calderón de la Barca</item>
+        <item>A loving heart is the beginning of all knowledge.|Thomas Carlyle</item>
     </string-array>
 </resources>

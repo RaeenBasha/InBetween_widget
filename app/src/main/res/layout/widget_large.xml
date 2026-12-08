@@ -79,19 +79,35 @@
             <TextView android:id="@+id/his_name" style="@style/WidgetName.Large" android:text="" />
         </LinearLayout>
 
+        <!-- The quote uses up to two full lines; the author sits underneath. -->
         <TextView
             android:id="@+id/quote"
             style="@style/WidgetText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginHorizontal="4dp"
             android:ellipsize="end"
             android:fontFamily="serif"
             android:gravity="center"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="1.1"
             android:maxLines="2"
             android:text=""
-            android:textSize="12sp"
+            android:textSize="12.5sp"
             android:textStyle="italic" />
+
+        <TextView
+            android:id="@+id/quote_author"
+            style="@style/WidgetText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center"
+            android:letterSpacing="0.08"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="@color/widget_text_muted"
+            android:textSize="9.5sp" />
     </LinearLayout>
 
     <TextView
@@ -108,7 +124,7 @@
         android:id="@+id/refresh"
         android:layout_width="30dp"
         android:layout_height="30dp"
-        android:layout_gravity="bottom|end"
+        android:layout_gravity="top|end"
         android:alpha="0.75"
         android:contentDescription="@string/refresh_scenery"
         android:padding="8dp"

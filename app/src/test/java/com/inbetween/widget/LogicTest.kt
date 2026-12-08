@@ -28,9 +28,12 @@ class LogicTest {
     fun quoteStaysForTwelveHours() {
         val morning = Quotes.current(context, LocalDateTime.of(2026, 12, 7, 0, 5))
         assertEquals(morning, Quotes.current(context, LocalDateTime.of(2026, 12, 7, 11, 55)))
-        val all = context.resources.getStringArray(R.array.romantic_quotes)
+        val all = Quotes.all(context)
         assertTrue(all.size >= 50)
-        all.forEach { assertTrue("too long for the widget: $it", it.length <= 95) }
+        all.forEach {
+            assertTrue("missing author: $it", it.author.isNotBlank())
+            assertTrue("too long for two lines: $it", it.text.length <= 115)
+        }
     }
 
     @Test
@@ -39,6 +42,15 @@ class LogicTest {
         assertEquals(128, AppearanceStore.imageAlpha(50))
         assertEquals(0, AppearanceStore.imageAlpha(100))
         assertEquals(0, AppearanceStore.imageAlpha(150))
+    }
+
+    @Test
+    fun widgetCanBePlacedOnHomeAndLockScreen() {
+        val parser = context.resources.getXml(R.xml.couple_widget_info)
+        while (parser.name != "appwidget-provider") parser.next()
+        val category = parser.getAttributeIntValue("http://schemas.android.com/apk/res/android", "widgetCategory", 0)
+        assertEquals(1, category and 1) // home_screen
+        assertEquals(2, category and 2) // keyguard (lock screen)
     }
 
     @Test

@@ -63,7 +63,7 @@
     <string name="unit_years_sample">Years</string>
     <string name="unit_months_sample">Months</string>
     <string name="unit_days_sample">Days</string>
-    <string name="quote_sample">“Grow old along with me! The best is yet to be.” — Robert Browning</string>
+    <string name="quote_author">— %1$s</string>
 
     <plurals name="unit_years">
         <item quantity="one">Year</item>

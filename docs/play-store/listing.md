@@ -42,7 +42,10 @@ InBetween is a simple, beautiful widget for couples. Her name sits on one side, 
 • Optional live weather: see rain, snow, fog, clouds or a thunderstorm when it's happening outside
 
 💌 ROMANTIC QUOTES
-Stretch the widget to 4×2 and a new romantic quote appears every 12 hours.
+Stretch the widget to 4×2 for a new quote every 12 hours: words on love, romance and marriage from Shakespeare, Rumi, Neruda, Gibran, Austen, the Brontës and other great poets and writers.
+
+📱 ON YOUR LOCK SCREEN TOO
+On phones and tablets that allow lock-screen widgets, add InBetween there and see your story every time you pick up your phone.
 
 🎨 MAKE IT YOURS
 Set the background transparency anywhere from 0% to 100%, from the full scenery to just your names floating over your wallpaper.
