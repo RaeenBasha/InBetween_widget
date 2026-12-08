@@ -34,6 +34,8 @@ little landscape that follows the day.
   - **Night:** stars and the moon in tonight's real phase, mirrored in the southern hemisphere
 - **Live weather (optional):** turn it on in the app to see rain, drizzle, thunderstorms,
   snow, fog or clouds as they are outside, with your local sunrise and sunset times.
+- **Lock screen:** on phones and tablets whose lock screen accepts widgets (for example
+  recent Pixel and Samsung models), InBetween appears in the lock-screen widget list.
 - **Background transparency:** a slider in the app, from 0% (full scenery) to 100% (just
   the names and count over your wallpaper).
 - **Refresh:** tap the ↻ button in the corner of the widget, or **Refresh scenery now** in

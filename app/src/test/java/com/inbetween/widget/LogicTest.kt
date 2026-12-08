@@ -45,6 +45,15 @@ class LogicTest {
     }
 
     @Test
+    fun widgetCanBePlacedOnHomeAndLockScreen() {
+        val parser = context.resources.getXml(R.xml.couple_widget_info)
+        while (parser.name != "appwidget-provider") parser.next()
+        val category = parser.getAttributeIntValue("http://schemas.android.com/apk/res/android", "widgetCategory", 0)
+        assertEquals(1, category and 1) // home_screen
+        assertEquals(2, category and 2) // keyguard (lock screen)
+    }
+
+    @Test
     fun weatherCodes() {
         assertEquals(Weather.CLEAR, Weather.fromWmo(0))
         assertEquals(Weather.RAIN, Weather.fromWmo(63))
