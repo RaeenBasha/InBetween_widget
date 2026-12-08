@@ -6,6 +6,8 @@ import android.graphics.Color
 import android.util.SizeF
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.TextView
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -37,15 +39,20 @@ class ScenePreviewTest {
         Couple("Ayesha", "Omar", LocalDate.now().minusYears(3).minusMonths(4).minusDays(12), RelationshipType.MARRIED),
     )
 
-    private fun drawWidget(size: SizeF, scene: Scene): Bitmap {
+    private fun layoutWidget(size: SizeF, scene: Scene, quote: Quote = Quotes.all(context).first()): View {
         val density = context.resources.displayMetrics.density
         val w = (size.width * density).toInt()
         val h = (size.height * density).toInt()
         val parent = FrameLayout(context)
-        val view = CoupleWidgetProvider.buildViews(context, size, scene).apply(context, parent)
+        val view = CoupleWidgetProvider.buildViews(context, size, scene, quote).apply(context, parent)
         view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
         view.layout(0, 0, w, h)
-        return Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
+        return view
+    }
+
+    private fun drawWidget(size: SizeF, scene: Scene, quote: Quote = Quotes.all(context).first()): Bitmap {
+        val view = layoutWidget(size, scene, quote)
+        return Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
     }
 
     private fun sheet(name: String, rows: List<List<Bitmap>>) {
@@ -83,6 +90,39 @@ class ScenePreviewTest {
         sheet("sun-path", listOf(listOf(0f, 0.25f, 0.5f, 0.75f, 1f).map {
             drawWidget(SizeF(340f, 170f), Scene(DayPhase.DAY, it, 0.0, false, Weather.CLEAR, 3))
         }))
+    }
+
+    /**
+     * Every quote must fit in two lines, uncut, with its author fully visible, on a narrow
+     * 4x2 widget (300 x 130 dp, the smallest size that shows quotes).
+     */
+    @Test
+    fun everyQuoteFitsOnTwoLines() {
+        saveCouple()
+        val size = SizeF(300f, 130f)
+        val scene = Scene(DayPhase.EVENING, 0f, 0.0, false, Weather.CLEAR, 1)
+        val problems = Quotes.all(context).mapNotNull { quote ->
+            val root = layoutWidget(size, scene, quote)
+            val text = root.findViewById<TextView>(R.id.quote)
+            val author = root.findViewById<TextView>(R.id.quote_author)
+            val lines = text.layout.lineCount
+            val cut = text.layout.getEllipsisCount(lines - 1) > 0
+            val content = author.parent as View
+            val row = root.findViewById<View>(R.id.her_name).parent as android.view.ViewGroup
+            val centre = row.getChildAt(1)
+            when {
+                cut || lines > 2 -> "cut off (${lines} lines): ${quote.text}"
+                author.layout.getEllipsisCount(0) > 0 -> "author cut off: ${quote.author}"
+                author.bottom > content.height - content.paddingBottom -> "author below the widget edge: ${quote.author}"
+                centre.measuredHeight > row.height -> "count squeezed (${centre.measuredHeight} > ${row.height}px) by: ${quote.text}"
+                else -> null
+            }
+        }
+        assertEquals("Quotes that don't fit:\n" + problems.joinToString("\n"), emptyList<String>(), problems)
+
+        // Sheet of the longest quotes, for a visual check
+        val longest = Quotes.all(context).sortedByDescending { it.text.length }.take(6)
+        sheet("quotes-longest", longest.chunked(2).map { row -> row.map { drawWidget(size, scene, it) } })
     }
 
     @Test

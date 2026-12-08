@@ -47,7 +47,7 @@ class CoupleWidgetProvider : AppWidgetProvider() {
         const val ACTION_REFRESH = "com.inbetween.widget.REFRESH_SCENERY"
 
         /** Widgets at least this tall (dp) get the large layout with a quote. */
-        private const val LARGE_MIN_HEIGHT_DP = 115f
+        private const val LARGE_MIN_HEIGHT_DP = 130f
 
         /** Keeps bitmaps small enough to send to the launcher. */
         private const val MAX_BITMAP_WIDTH_PX = 640f
@@ -77,7 +77,12 @@ class CoupleWidgetProvider : AppWidgetProvider() {
         }
 
         /** Builds the widget for one size in dp. */
-        fun buildViews(context: Context, size: SizeF, scene: Scene = SceneClock.current(context)): RemoteViews {
+        fun buildViews(
+            context: Context,
+            size: SizeF,
+            scene: Scene = SceneClock.current(context),
+            quote: Quote = Quotes.current(context),
+        ): RemoteViews {
             val large = size.height >= LARGE_MIN_HEIGHT_DP
             val views = RemoteViews(
                 context.packageName,
@@ -111,7 +116,8 @@ class CoupleWidgetProvider : AppWidgetProvider() {
                 views.setTextViewText(R.id.days_label, res.getQuantityString(R.plurals.unit_days, p.days))
                 if (large) {
                     views.setTextViewText(R.id.caption, context.getString(couple.type.captionRes))
-                    views.setTextViewText(R.id.quote, Quotes.current(context))
+                    views.setTextViewText(R.id.quote, quote.display)
+                    views.setTextViewText(R.id.quote_author, context.getString(R.string.quote_author, quote.author))
                 }
             }
 

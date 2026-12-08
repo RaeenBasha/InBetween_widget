@@ -22,9 +22,11 @@ little landscape that follows the day.
 
 ## Features
 
-- **4×1 by default.** Stretch it to **4×2** to add a romantic one-line quote. A new quote is
-  picked at random every 12 hours, at midnight and noon. The quotes are in
-  `app/src/main/res/values/quotes.xml`; add your own there.
+- **4×1 by default.** Stretch it to **4×2** to add a romantic quote, on up to two lines with
+  the author underneath. There are 65 quotes about love, romance and marriage from famous
+  poets, philosophers and writers: Shakespeare, Rumi, Neruda, Gibran, Austen, the Brontës,
+  Plato and more. A new one is picked at random every 12 hours, at midnight and noon. The
+  quotes are in `app/src/main/res/values/quotes.xml`; add your own there as `quote|author`.
 - **Scenery that follows the day:**
   - **Morning:** the sun rising over the hills
   - **Daytime:** blue sky with the sun crossing it, highest at midday
