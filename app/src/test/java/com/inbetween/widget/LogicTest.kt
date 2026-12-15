@@ -53,6 +53,25 @@ class LogicTest {
         assertEquals(2, category and 2) // keyguard (lock screen)
     }
 
+    /** Without ACCESS_NETWORK_STATE, Android 14+ crashes the app when weather is turned on. */
+    @Test
+    fun declaresPermissionsForWeatherJob() {
+        @Suppress("DEPRECATION")
+        val requested = context.packageManager
+            .getPackageInfo(context.packageName, android.content.pm.PackageManager.GET_PERMISSIONS)
+            .requestedPermissions.orEmpty().toList()
+        assertTrue(requested.toString(), "android.permission.ACCESS_NETWORK_STATE" in requested)
+        assertTrue(requested.toString(), "android.permission.INTERNET" in requested)
+    }
+
+    @Test
+    fun schedulingWeatherNeverCrashes() {
+        WeatherStore.setEnabled(context, true)
+        WeatherStore.saveLocation(context, 12.97, 77.59)
+        WeatherJobService.schedule(context)
+        CoupleWidgetProvider.refreshScenery(context)
+    }
+
     @Test
     fun weatherCodes() {
         assertEquals(Weather.CLEAR, Weather.fromWmo(0))

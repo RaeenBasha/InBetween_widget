@@ -6,6 +6,7 @@ import android.app.job.JobScheduler
 import android.app.job.JobService
 import android.content.ComponentName
 import android.content.Context
+import android.util.Log
 import kotlin.concurrent.thread
 
 /**
@@ -34,7 +35,13 @@ class WeatherJobService : JobService() {
             val job = JobInfo.Builder(JOB_ID, ComponentName(context, WeatherJobService::class.java))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .build()
-            context.getSystemService(JobScheduler::class.java).schedule(job)
+            // Weather is a nice-to-have: if the system refuses the job, keep the app and
+            // widget running and just show the scenery without weather.
+            try {
+                context.getSystemService(JobScheduler::class.java).schedule(job)
+            } catch (e: RuntimeException) {
+                Log.w("InBetween", "Could not schedule the weather update", e)
+            }
         }
     }
 }

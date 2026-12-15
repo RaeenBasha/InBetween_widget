@@ -3,6 +3,8 @@
 
     <!-- Weather for the scenery (optional, off until the user turns it on). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Required on Android 14+ to schedule a job that waits for a network connection. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
     <application
