@@ -70,7 +70,12 @@ object SceneRenderer {
         }
         return Palette(
             sky = sky,
-            hills = base.hills.map { lerp(it, 0xFF6E2A5E.toInt(), 0.3f) }.toIntArray(),
+            // Daytime green turns muddy under a pink sky, so day hills become rose and plum.
+            hills = if (phase == DayPhase.DAY) {
+                intArrayOf(0xFFC48AB8.toInt(), 0xFF9A5E96.toInt(), 0xFF6B3A6E.toInt())
+            } else {
+                base.hills.map { lerp(it, 0xFF6E2A5E.toInt(), 0.3f) }.toIntArray()
+            },
             glow = lerp(base.glow, 0xFFFFC46B.toInt(), 0.5f),
             cloud = base.cloud,
         )
