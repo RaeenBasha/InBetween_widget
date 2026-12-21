@@ -86,6 +86,10 @@ class ScenePreviewTest {
             drawWidget(SizeF(340f, 84f), Scene(DayPhase.NIGHT, 0f, i / 8.0, false, Weather.CLEAR, 3))
         }
         sheet("moon-phases", moons.chunked(4))
+        // Anniversary: celebration scenery at every time of day, even when it is raining
+        sheet("anniversary", listOf(SizeF(340f, 84f), SizeF(340f, 170f)).map { size ->
+            DayPhase.values().map { phase -> drawWidget(size, Scene(phase, 0.5f, 0.38, false, Weather.RAIN, 7, celebration = true)) }
+        })
         // Sun moving across the day sky
         sheet("sun-path", listOf(listOf(0f, 0.25f, 0.5f, 0.75f, 1f).map {
             drawWidget(SizeF(340f, 170f), Scene(DayPhase.DAY, it, 0.0, false, Weather.CLEAR, 3))

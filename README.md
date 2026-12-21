@@ -32,6 +32,9 @@ little landscape that follows the day.
   - **Daytime:** blue sky with the sun crossing it, highest at midday
   - **Evening:** a sunset
   - **Night:** stars and the moon in tonight's real phase, mirrored in the southern hemisphere
+- **Anniversaries:** on each yearly anniversary of your start date the scenery turns festive
+  for the whole day: rosier skies, bunting, confetti and hearts, fireworks at night, and
+  no rain. (A 29 February start is celebrated on 28 February in other years.)
 - **Live weather (optional):** turn it on in the app to see rain, drizzle, thunderstorms,
   snow, fog or clouds as they are outside, with your local sunrise and sunset times.
 - **Lock screen:** on phones and tablets whose lock screen accepts widgets (for example

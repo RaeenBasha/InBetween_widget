@@ -212,6 +212,7 @@ class MainActivity : Activity() {
         val phase = resources.getStringArray(R.array.phase_names)[scene.phase.ordinal]
         val snap = WeatherStore.load(this)
         val parts = mutableListOf(phase)
+        if (CoupleStore.load(this)?.isAnniversary() == true) parts += getString(R.string.anniversary_scenery)
         if (snap.enabled) parts += resources.getStringArray(R.array.weather_names)[scene.weather.ordinal]
         val lit = ((1 - cos(2 * Math.PI * scene.moonPhase)) / 2 * 100).roundToInt()
         parts += getString(R.string.moon_lit, lit)
