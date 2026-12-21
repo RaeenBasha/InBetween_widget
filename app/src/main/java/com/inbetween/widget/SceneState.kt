@@ -37,6 +37,8 @@ data class Scene(
     val weather: Weather,
     /** Changes once a day so stars and raindrops stay put between redraws. */
     val seed: Int,
+    /** The couple's anniversary: festive colours, bunting, confetti and hearts (fireworks at night). */
+    val celebration: Boolean = false,
 )
 
 object SceneClock {

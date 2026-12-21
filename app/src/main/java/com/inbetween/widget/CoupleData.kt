@@ -19,6 +19,15 @@ data class Couple(
     /** Whole years, months and days from the start date up to [today]. */
     fun durationUntil(today: LocalDate = LocalDate.now()): Period =
         if (startDate.isAfter(today)) Period.ZERO else Period.between(startDate, today)
+
+    /**
+     * True on each yearly anniversary of the start date (not the start date itself).
+     * Someone who started on 29 February celebrates on 28 February in other years.
+     */
+    fun isAnniversary(today: LocalDate = LocalDate.now()): Boolean {
+        val years = today.year - startDate.year
+        return years >= 1 && startDate.plusYears(years.toLong()) == today
+    }
 }
 
 /** How the widget looks, separate from the couple's details. */

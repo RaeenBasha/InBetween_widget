@@ -60,6 +60,31 @@ object SceneRenderer {
         )
     }
 
+    /** Party colours for an anniversary: rosier, warmer skies and a deep violet night for fireworks. */
+    private fun festive(base: Palette, phase: DayPhase): Palette {
+        val sky = when (phase) {
+            DayPhase.MORNING -> intArrayOf(0xFFB0609E.toInt(), 0xFFFF9FB8.toInt(), 0xFFFFDC9C.toInt())
+            DayPhase.DAY -> intArrayOf(0xFF7468D8.toInt(), 0xFFE397CF.toInt(), 0xFFFFD3E0.toInt())
+            DayPhase.EVENING -> intArrayOf(0xFF451D69.toInt(), 0xFFDB4C88.toInt(), 0xFFFFB257.toInt())
+            DayPhase.NIGHT -> intArrayOf(0xFF12082E.toInt(), 0xFF2C124D.toInt(), 0xFF4A1F64.toInt())
+        }
+        return Palette(
+            sky = sky,
+            hills = base.hills.map { lerp(it, 0xFF6E2A5E.toInt(), 0.3f) }.toIntArray(),
+            glow = lerp(base.glow, 0xFFFFC46B.toInt(), 0.5f),
+            cloud = base.cloud,
+        )
+    }
+
+    private val partyColors = intArrayOf(
+        0xFFFF6B8B.toInt(), // coral pink
+        0xFFFFD25E.toInt(), // gold
+        0xFF6FE0C0.toInt(), // mint
+        0xFF7CC4FF.toInt(), // sky blue
+        0xFFC79BFF.toInt(), // lilac
+        0xFFFFFFFF.toInt(), // white
+    )
+
     /** How grey the sky turns, and how much of the sun or moon shows through. */
     private fun overcast(w: Weather) = when (w) {
         Weather.CLEAR -> 0f
@@ -86,8 +111,11 @@ object SceneRenderer {
         val d = pxPerDp
         val bitmap = Bitmap.createBitmap(w.toInt(), h.toInt(), Bitmap.Config.ARGB_8888)
         val c = Canvas(bitmap)
-        val pal = palette(scene.phase)
-        val grey = overcast(scene.weather)
+        val party = scene.celebration
+        // No rain on an anniversary: the sky clears for the celebration.
+        val weather = if (party) Weather.CLEAR else scene.weather
+        val pal = palette(scene.phase).let { if (party) festive(it, scene.phase) else it }
+        val grey = overcast(weather)
         val night = scene.phase == DayPhase.NIGHT
         val greySky = if (night) 0xFF1E2130.toInt() else 0xFF8C95A5.toInt()
         val rnd = Random(scene.seed)
@@ -148,15 +176,15 @@ object SceneRenderer {
 
         // Clouds
         val cloudColor = lerp(pal.cloud, if (night) 0xFF2E3242.toInt() else 0xFF6B7280.toInt(), grey * 0.8f)
-        repeat(cloudCount(scene.weather)) { i ->
+        repeat(cloudCount(weather)) { i ->
             val size = (16 + rnd.nextInt(14)) * d
-            val x = w * (i + 0.2f + rnd.nextFloat() * 0.6f) / cloudCount(scene.weather)
+            val x = w * (i + 0.2f + rnd.nextFloat() * 0.6f) / cloudCount(weather)
             val y = h * (0.12f + rnd.nextFloat() * 0.25f)
             drawCloud(c, x - size * 0.5f, y, size, cloudColor, if (night) 170 else 225)
         }
 
         // Weather on top
-        when (scene.weather) {
+        when (weather) {
             Weather.DRIZZLE -> drawRain(c, w, h, d, rnd, 0.6f)
             Weather.RAIN -> drawRain(c, w, h, d, rnd, 1f)
             Weather.STORM -> {
@@ -167,6 +195,8 @@ object SceneRenderer {
             Weather.FOG -> drawFog(c, w, h)
             else -> Unit
         }
+
+        if (party) drawCelebration(c, w, h, d, night, Random(scene.seed + 1))
 
         // A light veil on bright skies keeps the white text readable.
         if (!night) {
@@ -183,6 +213,109 @@ object SceneRenderer {
             xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
         })
         return bitmap
+    }
+
+    /** Fireworks (at night), bunting along the top, confetti and a few hearts. */
+    private fun drawCelebration(c: Canvas, w: Float, h: Float, d: Float, night: Boolean, rnd: Random) {
+        if (night) {
+            // Bursts on the left and middle, clear of the moon on the right
+            listOf(0.16f to 0.32f, 0.44f to 0.22f, 0.62f to 0.4f).forEachIndexed { i, (fx, fy) ->
+                val r = min(h, w * 0.5f) * (0.2f + rnd.nextFloat() * 0.08f)
+                drawFirework(c, w * fx, h * fy, r, d, partyColors[(i * 2 + rnd.nextInt(2)) % 5], rnd)
+            }
+        }
+        drawBunting(c, w, h, d)
+
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        val count = (w * h / (d * d) / 220f).toInt().coerceIn(24, 110)
+        repeat(count) {
+            val x = rnd.nextFloat() * w
+            val y = h * 0.12f + rnd.nextFloat() * h * 0.86f
+            p.color = withAlpha(partyColors[rnd.nextInt(partyColors.size)], 0.85f)
+            if (rnd.nextInt(3) == 0) {
+                c.drawCircle(x, y, (0.9f + rnd.nextFloat() * 0.8f) * d, p)
+            } else {
+                c.save()
+                c.rotate(rnd.nextFloat() * 180f, x, y)
+                c.drawRect(x - 1.1f * d, y - 2.4f * d, x + 1.1f * d, y + 2.4f * d, p)
+                c.restore()
+            }
+        }
+
+        repeat(5) {
+            val size = (5f + rnd.nextFloat() * 4f) * d
+            p.color = withAlpha(if (it % 2 == 0) 0xFFFF7FA3.toInt() else 0xFFFFFFFF.toInt(), 0.8f)
+            drawHeart(c, w * (0.08f + rnd.nextFloat() * 0.84f), h * (0.2f + rnd.nextFloat() * 0.45f), size, p)
+        }
+    }
+
+    /** Two strings of little flags, hanging in a gentle curve across the top. */
+    private fun drawBunting(c: Canvas, w: Float, h: Float, d: Float) {
+        val sag = min(h * 0.1f, 12 * d)
+        val flag = min(h * 0.11f, 9 * d)
+        val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = 0.8f * d
+            color = Color.argb(150, 255, 255, 255)
+        }
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        listOf(0f to 0.5f, 0.5f to 1f).forEachIndexed { strand, (from, to) ->
+            val x0 = w * from - 2 * d
+            val x1 = w * to + 2 * d
+            val top = 3 * d
+            // A parabola through both ends, lowest in the middle
+            val y = { x: Float -> val t = (x - x0) / (x1 - x0); top + sag * 4 * t * (1 - t) }
+            c.drawPath(Path().apply {
+                moveTo(x0, y(x0))
+                var x = x0
+                while (x < x1) { x += 2 * d; lineTo(x, y(x)) }
+            }, line)
+            val flags = max(3, ((x1 - x0) / (flag * 1.5f)).toInt())
+            for (i in 0 until flags) {
+                val cx = x0 + (x1 - x0) * (i + 0.5f) / flags
+                val cy = y(cx)
+                p.color = withAlpha(partyColors[(i + strand * 3) % 5], 0.95f)
+                c.drawPath(Path().apply {
+                    moveTo(cx - flag * 0.45f, cy)
+                    lineTo(cx + flag * 0.45f, cy)
+                    lineTo(cx, cy + flag)
+                    close()
+                }, p)
+            }
+        }
+    }
+
+    private fun drawFirework(c: Canvas, x: Float, y: Float, r: Float, d: Float, color: Int, rnd: Random) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        p.shader = RadialGradient(x, y, r * 1.2f, withAlpha(color, 0.35f), Color.TRANSPARENT, Shader.TileMode.CLAMP)
+        c.drawCircle(x, y, r * 1.2f, p)
+        p.shader = null
+        p.strokeCap = Paint.Cap.ROUND
+        p.strokeWidth = 1.1f * d
+        val rays = 14
+        val turn = rnd.nextFloat()
+        for (i in 0 until rays) {
+            val a = 2 * PI * (i + turn) / rays
+            val ux = cos(a).toFloat()
+            val uy = sin(a).toFloat()
+            p.shader = LinearGradient(
+                x + ux * r * 0.3f, y + uy * r * 0.3f, x + ux * r, y + uy * r,
+                withAlpha(color, 0.1f), withAlpha(color, 0.95f), Shader.TileMode.CLAMP,
+            )
+            c.drawLine(x + ux * r * 0.3f, y + uy * r * 0.3f, x + ux * r * 0.92f, y + uy * r * 0.92f, p)
+            p.shader = null
+            p.color = withAlpha(lerp(color, Color.WHITE, 0.5f), 1f)
+            c.drawCircle(x + ux * r, y + uy * r, 1.2f * d, p)
+        }
+    }
+
+    private fun drawHeart(c: Canvas, x: Float, y: Float, s: Float, p: Paint) {
+        c.drawPath(Path().apply {
+            moveTo(x, y + s * 0.35f)
+            cubicTo(x - s * 1.1f, y - s * 0.35f, x - s * 0.45f, y - s * 0.95f, x, y - s * 0.4f)
+            cubicTo(x + s * 0.45f, y - s * 0.95f, x + s * 1.1f, y - s * 0.35f, x, y + s * 0.35f)
+            close()
+        }, p)
     }
 
     private fun ridge(w: Float, base: Float, amp: Float, f1: Float, p1: Float, f2: Float, p2: Float): (Float) -> Float =

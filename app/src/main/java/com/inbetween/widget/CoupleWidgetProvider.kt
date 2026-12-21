@@ -89,15 +89,17 @@ class CoupleWidgetProvider : AppWidgetProvider() {
                 if (large) R.layout.widget_large else R.layout.widget_compact,
             )
 
+            val couple = CoupleStore.load(context)
+            val shown = if (couple?.isAnniversary() == true) scene.copy(celebration = true) else scene
+
             val density = context.resources.displayMetrics.density
             val pxPerDp = min(density, MAX_BITMAP_WIDTH_PX / size.width)
             views.setImageViewBitmap(
                 R.id.scene,
-                SceneRenderer.render(size.width, size.height, pxPerDp, scene),
+                SceneRenderer.render(size.width, size.height, pxPerDp, shown),
             )
             views.setInt(R.id.scene, "setImageAlpha", AppearanceStore.imageAlpha(AppearanceStore.transparency(context)))
 
-            val couple = CoupleStore.load(context)
             if (couple == null) {
                 views.setViewVisibility(R.id.content, View.GONE)
                 views.setViewVisibility(R.id.empty, View.VISIBLE)

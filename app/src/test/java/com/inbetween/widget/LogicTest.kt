@@ -1,6 +1,7 @@
 package com.inbetween.widget
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,6 +35,22 @@ class LogicTest {
             assertTrue("missing author: $it", it.author.isNotBlank())
             assertTrue("too long for two lines: $it", it.text.length <= 115)
         }
+    }
+
+    @Test
+    fun anniversaryIsEachYearOnTheStartDate() {
+        val couple = Couple("A", "B", LocalDate.of(2020, 6, 14), RelationshipType.MARRIED)
+        assertTrue(couple.isAnniversary(LocalDate.of(2021, 6, 14)))
+        assertTrue(couple.isAnniversary(LocalDate.of(2026, 6, 14)))
+        assertFalse(couple.isAnniversary(LocalDate.of(2020, 6, 14))) // the day itself
+        assertFalse(couple.isAnniversary(LocalDate.of(2026, 6, 15)))
+        assertFalse(couple.isAnniversary(LocalDate.of(2026, 7, 14)))
+
+        val leap = Couple("A", "B", LocalDate.of(2024, 2, 29), RelationshipType.DATING)
+        assertTrue(leap.isAnniversary(LocalDate.of(2025, 2, 28)))
+        assertFalse(leap.isAnniversary(LocalDate.of(2025, 3, 1)))
+        assertTrue(leap.isAnniversary(LocalDate.of(2028, 2, 29)))
+        assertFalse(leap.isAnniversary(LocalDate.of(2028, 2, 28)))
     }
 
     @Test
